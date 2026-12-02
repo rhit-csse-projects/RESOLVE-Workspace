@@ -192,7 +192,7 @@ Theorem NN_LTE_Addition_b:
 
 Theorem Not_LTE_1:
 	For all n:N,
-		not(1 <= n) = (n = 0);
+		not(1 <= n) implies (n = 0);
 
 Theorem Zero_min:
 	For all n:N,
