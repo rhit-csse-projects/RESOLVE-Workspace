@@ -181,8 +181,8 @@ Corollary LTE_6:
 	
 Corollary LTE_6_def: 
 	For all l,m,n:Z,
-		(l + n <= m + n) = (l <= m);
-		
+		(l + n <= m + n) implies (l <= m);
+
 Corollary LTE_6_b:
 	For all i,j,k,l:Z,
 			i + j <= k and l <= j implies i + l <= k;
@@ -293,60 +293,74 @@ Corollary I25_2:
 		Is_Integral_Domain(Z,0,1,-,+,op* ); *)
 
    	---------------------------------------------------------------
-	-- Potential Addons                                
+	-- Potential Addons
 	---------------------------------------------------------------
 
 	Theorem Distribution_Unary_Minus_Over_Addition:
 		For all i,j,k:Z,
 			-(i + j) = (-i) + (-j);
-					
+
 	Theorem Addition_Over_Equality:
 		For all i,j,k:Z,
 			(i + (-j) = k) = (i = k + j);
-		
+
 	Theorem LTE_Z_N:
 		For all i:Z,
 		For all n:N,
 			i <= i + n;
-			
-	Theorem Addition_Over_LTEa:
-		For all i,j,k:Z,
-			(i + j <= k) = (i <= k + (-j));	
-								
-	Theorem Addition_Over_LTEb:
-		For all i,j,k:Z, 
-			(i <= j + k) = (i + (-j) <= k);	
-			
+
+	Theorem Addition_Over_LTEa1:
+    For all i,j,k:Z,
+    (i + j <= k) implies (i <= k + (-j));
+
+
+    Theorem Addition_Over_LTEa2:
+    For all i,j,k:Z,
+    (i <= k + (-j)) implies (i + j <= k);
+
+
+	Theorem Addition_Over_LTEb1:
+    For all i,j,k:Z,
+    (i <= j + k) implies (i + (-j) <= k);
+
+
+    Theorem Addition_Over_LTEb2:
+    For all i,j,k:Z,
+    (i + (-j) <= k) implies (i <= j + k);
+
+
 	Theorem LTE_Sum:
 		For all w,x,y,z: Z,
 			w <= x + z and x <= y implies w <= y + z;
-								
+
 	Theorem Zero_LTE_One:
 		0 <= 1;
 
 	Theorem Neg_One_LTE_Zero:
 		(-1) <= 0;
-						
+
     Theorem Not_LTE:
-    	For all i,j:Z,
-    	For all p:B,
-    		not(i <= j) = (j + 1 <= i);
+        For all i,j:Z,
+        not(i <= j) implies (j + 1 <= i);
+
 
     Theorem Not_LT:
     	For all i,j:Z,
-    		not(i + 1 <= j) = (j <= i);
+    		not(i + 1 <= j) implies (j <= i);
 
    	Theorem Not_Eq_And_LTE:
    		For all i,j:Z,
-   			((i <= j) and not(j = i)) = (i + 1 <= j);
-   			
+   			((i <= j) and not(j = i)) implies (i + 1 <= j);
+
    	Theorem Add_NonZero_Not_Eq:
    		For all i,j,k:Z,
    			(j /= 0) and (i + j = k) implies  i /= k;
 
-	Theorem Not_Equal_Primary_a: -- this is a way to express /= using + and <=
-		For all i,j: Z,
-			(not(i = j)) = ((i <= j) = (i + 1 <= j));
+	(* Theorem Not_Equal_Primary_a: -- this is a way to express /= using + and <=
+    For all i,j: Z,
+    ((i <= j) = (i + 1 <= j)) implies (not(i = j));
+    *)
+
 	
     Definition (i: Z) ** (j: Z) : Z;
 
