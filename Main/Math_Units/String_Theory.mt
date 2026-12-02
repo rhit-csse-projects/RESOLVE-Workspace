@@ -257,7 +257,7 @@ Precis String_Theory;
 	Corollary Prt_Btwn_3:
 		For all alpha:SStr,
 		For all m,n:Z,
-			(Prt_Btwn(m,n,alpha) = Empty_String) = (alpha = Empty_String or |alpha| <= m or n <= m);
+			(Prt_Btwn(m,n,alpha) = Empty_String) implies (alpha = Empty_String or |alpha| <= m or n <= m);
 
 	Corollary Prt_Btwn_4:
 		For all alpha:SStr,
@@ -409,7 +409,7 @@ Precis String_Theory;
 
 	Corollary Is_Substring_3_antisymmetric:
 		For all a,b:SStr,
-			(Is_Substring(a,b) and Is_Substring(b,a)) = (a = b);
+			(Is_Substring(a,b) and Is_Substring(b,a)) implies (a = b);
 
 	Corollary Is_Substring_4:
 		For all a,b:SStr,
@@ -417,7 +417,7 @@ Precis String_Theory;
 
 	Corollary Is_Substring_4_Without_Length_Operator:
 		For all a:SStr,
-			Is_Substring(a,Empty_String) = (a = Empty_String);
+			Is_Substring(a,Empty_String) implies (a = Empty_String);
 
 	Corollary Is_Substring_5:
 		For all a:SStr,
